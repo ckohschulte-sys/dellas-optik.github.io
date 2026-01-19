@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Kontakt – Mein Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body class="page">
+<header class="header">
+    <div class="nav">
+        <div class="brand">
+            <div class="brand-mark"></div>
+            <span>Mein Studio</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Start</a></li>
+                <li><a href="about.html">Über mich</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="contact.html" class="active">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="inner inner--stack">
+    <section class="card card--wide">
+        <div class="card-media" style="
+            background-image:
+                linear-gradient(to bottom, rgba(15,23,42,0.1), rgba(15,23,42,0.9)),
+                url('https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=1200');
+        "></div>
+        <div class="card-body">
+            <h1>Kontakt</h1>
+            <p>Nutze dieses Formular als Vorlage oder ersetze es später durch ein echtes Backend.</p>
+
+            <form class="form">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" placeholder="Dein Name">
+                </div>
+
+                <div class="field">
+                    <label for="email">E-Mail</label>
+                    <input id="email" type="email" placeholder="dein.name@example.com">
+                </div>
+
+                <div class="field">
+                    <label for="message">Nachricht</label>
+                    <textarea id="message" rows="4" placeholder="Worum geht es?"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Nachricht senden (Demo)</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="inner footer-inner">
+        <span>© <span id="year"></span> Mein Studio</span>
+    </div>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+</body>
+</html>

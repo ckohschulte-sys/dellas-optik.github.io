@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Über mich – Mein Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body class="page">
+<header class="header">
+    <div class="nav">
+        <div class="brand">
+            <div class="brand-mark"></div>
+            <span>Mein Studio</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Start</a></li>
+                <li><a href="about.html" class="active">Über mich</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="inner inner--stack">
+    <section class="card card--wide">
+        <div class="card-media" style="
+            background-image:
+                linear-gradient(to bottom, rgba(15,23,42,0.1), rgba(15,23,42,0.9)),
+                url('https://images.pexels.com/photos/4974912/pexels-photo-4974912.jpeg?auto=compress&cs=tinysrgb&w=1200');
+        "></div>
+        <div class="card-body">
+            <h1>Über mich</h1>
+            <p>
+                Hier kannst du ein paar Zeilen über dich, deine Arbeit oder dein Projekt eintragen.
+                Der Fokus liegt auf einer kurzen, klaren Beschreibung.
+            </p>
+            <p>
+                Ergänze optional deinen Tech‑Stack, bisherige Projekte oder Ideen, an denen du gerade arbeitest.
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="inner footer-inner">
+        <span>© <span id="year"></span> Mein Studio</span>
+    </div>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+</body>
+</html>

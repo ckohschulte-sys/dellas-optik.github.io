@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Meine moderne Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --bg-light: #111827;
+            --accent: #3b82f6;
+            --accent-soft: rgba(59,130,246,0.15);
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(to bottom, rgba(15,23,42,0.95), rgba(15,23,42,0.7));
+            border-bottom: 1px solid rgba(148,163,184,0.2);
+        }
+
+        .nav {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 1.25rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 20%, #60a5fa, #1d4ed8 45%, #020617 80%);
+            box-shadow: 0 0 18px rgba(37,99,235,0.8);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--text);
+            background: rgba(31,41,55,0.9);
+        }
+
+        nav a.active {
+            color: var(--text);
+            background: var(--accent-soft);
+            border: 1px solid rgba(59,130,246,0.5);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem 2.75rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .kicker {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.19em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 4vw, 2.6rem);
+            line-height: 1.1;
+            margin-bottom: 0.75rem;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--muted);
+            max-width: 30rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.4);
+            background: rgba(15,23,42,0.8);
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn-primary,
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            color: #f9fafb;
+            border: none;
+            box-shadow: 0 12px 28px rgba(37,99,235,0.45);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 34px rgba(37,99,235,0.6);
+        }
+
+        .btn-ghost {
+            color: var(--muted);
+            border: 1px solid rgba(148,163,184,0.4);
+            background: rgba(15,23,42,0.85);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: rgba(148,163,184,0.9);
+            background: rgba(15,23,42,1);
+        }
+
+        .hero-visual {
+            position: relative;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            background: radial-gradient(circle at 0 0, #1f2937 0, #020617 60%);
+            border: 1px solid rgba(148,163,184,0.35);
+            box-shadow:
+                0 20px 60px rgba(15,23,42,0.9),
+                0 0 0 1px rgba(15,23,42,0.9);
+            padding: 1.6rem;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 0.95rem;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .hero-image::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to bottom, rgba(15,23,42,0.1), rgba(15,23,42,0.75)),
+                url("https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1200");
+            background-size: cover;
+            background-position: center;
+            filter: saturate(1.15);
+            transform: scale(1.03);
+        }
+
+        .hero-overlay {
+            position: relative;
+            padding: 1.2rem 1.2rem 1.05rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            align-self: flex-start;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.85);
+            color: var(--muted);
+            border: 1px solid rgba(148,163,184,0.6);
+            font-size: 0.74rem;
+        }
+
+        .hero-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+            box-shadow: 0 0 0 6px rgba(34,197,94,0.25);
+        }
+
+        .hero-title {
+            font-size: 1.1rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .hero-meta-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(148,163,184,0.8);
+        }
+
+        .hero-glow {
+            position: absolute;
+            inset: auto auto -18% -14%;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(79,70,229,0.3), transparent 65%);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .hero-chip {
+            position: absolute;
+            top: 1.1rem;
+            right: 1.2rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            background: rgba(15,23,42,0.88);
+            border: 1px solid rgba(59,130,246,0.8);
+            color: #dbeafe;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .hero-chip-badge {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 20%, #38bdf8, #4f46e5 60%, #0b1120 100%);
+        }
+
+        .hero-stats {
+            margin-top: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .hero-stat {
+            flex: 1;
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        footer {
+            border-top: 1px solid rgba(31,41,55,0.9);
+            background: radial-gradient(circle at top, #020617 0, #020617 60%, #000 100%);
+            padding: 1.1rem 1.25rem 1.4rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        footer .inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 800px) {
+            main {
+                grid-template-columns: minmax(0, 1fr);
+                padding-top: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav {
+                padding-inline: 1rem;
+            }
+            nav ul {
+                gap: 0.35rem;
+            }
+            nav a {
+                padding-inline: 0.6rem;
+                font-size: 0.82rem;
+            }
+            .hero-visual {
+                margin-top: 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav">
+        <div class="brand">
+            <div class="brand-mark"></div>
+            <span>Mein Studio</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Start</a></li>
+                <li><a href="about.html">Über mich</a></li>
+                <li><a href="gallery.html">Galerie</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section>
+        <p class="kicker">Portfoliowebsite</p>
+        <h1>Eine schlanke, moderne Startseite für deine Projekte.</h1>
+        <p class="subtitle">
+            Zeige dein Profil, ein paar Highlights und verlinke auf eigene Unterseiten. 
+            Das Layout ist minimalistisch, mobilfreundlich und leicht anpassbar.
+        </p>
+
+        <div class="tags">
+            <span class="tag">HTML5 &amp; CSS3</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">Dark Theme</span>
+        </div>
+
+        <div class="cta-row">
+            <a href="gallery.html" class="btn-primary">
+                Galerie ansehen
+                <span>➜</span>
+            </a>
+            <a href="about.html" class="btn-ghost">
+                Mehr über mich
+            </a>
+        </div>
+    </section>
+
+    <aside class="hero-visual">
+        <div class="hero-image">
+            <div class="hero-overlay">
+                <div class="hero-pill">
+                    <span class="hero-pulse"></span>
+                    Live Projektübersicht
+                </div>
+                <h2 class="hero-title">Sauberes Setup für deine nächste Website.</h2>
+                <div class="hero-meta">
+                    <span><span class="hero-meta-dot"></span> Moderne Typografie</span>
+                    <span><span class="hero-meta-dot"></span> Fokus auf Inhalt</span>
+                </div>
+            </div>
+            <div class="hero-chip">
+                <div class="hero-chip-badge"></div>
+                <span>Lightweight &amp; flexibel</span>
+            </div>
+        </div>
+        <div class="hero-glow"></div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <strong>4</strong>
+                Seiten direkt verlinkt
+            </div>
+            <div class="hero-stat">
+                <strong>&lt; 1 KB</strong>
+                zusätzlicher Code nötig
+            </div>
+            <div class="hero-stat">
+                <strong>100 %</strong>
+                HTML &amp; CSS only
+            </div>
+        </div>
+    </aside>
+</main>
+
+<footer>
+    <div class="inner">
+        <span>© <span id="year"></span> Mein Studio</span>
+        <span>Design: schlicht, fokussiert, experimentierfreudig.</span>
+    </div>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+</body>
+</html>

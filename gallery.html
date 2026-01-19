@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Galerie – Mein Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body class="page">
+<header class="header">
+    <div class="nav">
+        <div class="brand">
+            <div class="brand-mark"></div>
+            <span>Mein Studio</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Start</a></li>
+                <li><a href="about.html">Über mich</a></li>
+                <li><a href="gallery.html" class="active">Galerie</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="inner inner--stack">
+    <h1 class="page-title">Galerie</h1>
+    <p class="page-subtitle">
+        Ein paar Beispielbilder als Platzhalter – hier kannst du später deine eigenen Screenshots oder Fotos einsetzen.
+    </p>
+
+    <section class="grid">
+        <article class="tile" style="
+            background-image: url('https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=800');
+        ">
+            <div class="tile-overlay">
+                <h2>Projektansicht</h2>
+                <p>Desktop‑Setup mit Code‑Editor.</p>
+            </div>
+        </article>
+
+        <article class="tile" style="
+            background-image: url('https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=800');
+        ">
+            <div class="tile-overlay">
+                <h2>Clean UI</h2>
+                <p>Minimalistisches Interface‑Design.</p>
+            </div>
+        </article>
+
+        <article class="tile" style="
+            background-image: url('https://images.pexels.com/photos/2706379/pexels-photo-2706379.jpeg?auto=compress&cs=tinysrgb&w=800');
+        ">
+            <div class="tile-overlay">
+                <h2>Mobile Fokus</h2>
+                <p>Ansicht auf Smartphone &amp; Tablet.</p>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="inner footer-inner">
+        <span>© <span id="year"></span> Mein Studio</span>
+    </div>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+</body>
+</html>
